@@ -155,7 +155,20 @@ for(let i=0;i<34;i++){let f=document.createElement('span');f.className='flake';f
   intro.addEventListener('click',finish);
   setTimeout(finish,(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?200:4400);
 })();
-</script></body></html>
+</script>
 <audio id="bgMusic" loop preload="auto">
-    <source src="music.mp3" type="audio/mpeg">
+  <source src="music.mp3" type="audio/mpeg">
 </audio>
+<script>
+(function(){
+  const m = document.getElementById('bgMusic');
+  function startMusic(){
+    if(!m) return;
+    m.play().then(()=>{
+      ['pointerdown','click','keydown'].forEach(ev=>document.removeEventListener(ev,startMusic));
+    }).catch(()=>{});
+  }
+  ['pointerdown','click','keydown'].forEach(ev=>document.addEventListener(ev,startMusic,{passive:true}));
+})();
+</script>
+</body></html>
